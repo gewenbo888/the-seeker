@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Seeker · 探索者 — A Field Study of Curiosity</title>
+
+<meta name="description" content="A bilingual, narrative-driven field study of The Seeker (探索者) — the archetypal figure of curiosity, exploration, and the pursuit of truth. Nine sections, four historical profiles (Galileo, Curie, Turing, Ibn Sina), an interactive curiosity-prompt generator, all displayed strictly side-by-side in English + 中文.">
+<meta name="keywords" content="The Seeker, curiosity, exploration, philosophy of inquiry, Galileo, Marie Curie, Alan Turing, Ibn Sina, scientific method, cognitive science of curiosity, 探索者, 好奇心, 求真">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://seeker.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://seeker.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://seeker.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://seeker.psyverse.fun/">
+<meta property="og:title" content="The Seeker · 探索者 — A Field Study of Curiosity">
+<meta property="og:description" content="A cinematic, side-by-side bilingual exploration of what it means to seek — across science, philosophy, technology, and the inner life.">
+<meta property="og:url" content="https://seeker.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Seeker · 探索者">
+<meta name="twitter:description" content="Curiosity, exploration, and the pursuit of truth — a bilingual field study.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#040611">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"The Seeker · A Field Study of Curiosity","description":"A bilingual narrative-driven exploration of The Seeker archetype.","url":"https://seeker.psyverse.fun/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"Gewenbo","url":"https://psyverse.fun/"},"publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23040611'/><circle cx='16' cy='16' r='5' fill='none' stroke='%23f59e0b' stroke-width='1.5'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23f59e0b' stroke-width='0.6' opacity='0.5'/><circle cx='16' cy='16' r='1.5' fill='%23f59e0b'/></svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #040611;
+  --bg-2: #0a0e1f;
+  --bg-3: #131830;
+  --line: #1c2240;
+  --line-2: #2c3458;
+  --fg: #e8e3d5;
+  --fg-2: #b5aa90;
+  --fg-3: #6e6555;
+  --gold: #f59e0b;
+  --gold-glow: #f59e0b66;
+  --violet: #8b5cf6;
+  --emerald: #10b981;
+  --rose: #f43f5e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+.serif { font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; }
+.sans { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+
+/* Ambient background */
+#ambient {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+}
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(245,158,11,.10), transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(139,92,246,.08), transparent 55%);
+  pointer-events: none; z-index: 0;
+}
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(4,6,17,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  display: flex; align-items: center;
+  padding: 0 24px; gap: 14px;
+}
+nav .logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700; font-size: 12px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--fg); text-decoration: none;
+  letter-spacing: 0.06em;
+}
+nav .logo .glyph {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  position: relative;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+nav .logo .glyph::after {
+  content: ''; width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+nav .links {
+  display: flex; gap: 12px;
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+nav .links a { color: var(--fg-2); text-decoration: none; transition: color .15s; }
+nav .links a:hover { color: var(--gold); }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero */
+.hero {
+  min-height: 92vh;
+  display: flex; align-items: center;
+  padding: 120px 0 80px;
+  position: relative;
+}
+.hero .container { width: 100%; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  border: 1px solid var(--line-2);
+  border-radius: 100px;
+  padding: 6px 14px;
+  margin-bottom: 36px;
+  letter-spacing: 0.06em;
+}
+.hero-tag .dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--gold);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.8); }
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: clamp(48px, 9vw, 110px);
+  font-weight: 500;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+.hero h1 .en {
+  display: block;
+  font-style: italic;
+}
+.hero h1 .zh {
+  display: block;
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+  margin-top: 8px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--violet) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero .lede-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 48px;
+  max-width: 880px;
+}
+@media (max-width: 720px) { .hero .lede-pair { grid-template-columns: 1fr; gap: 20px; } }
+.hero .lede-pair .l-en, .hero .lede-pair .l-zh {
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.65;
+  color: var(--fg-2);
+  font-style: italic;
+}
+.hero .lede-pair .l-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+}
+.hero .lede-pair .l-en::before,
+.hero .lede-pair .l-zh::before {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--gold);
+  margin-bottom: 14px;
+}
+
+/* Section */
+section.chap {
+  padding: 100px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 1;
+}
+.chap-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 14px;
+}
+.chap-num::before {
+  content: ''; width: 32px; height: 1px;
+  background: var(--gold);
+}
+.chap h2 {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+  line-height: 1.05;
+  font-style: italic;
+}
+.chap h2 .zh {
+  display: block;
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+  font-size: 0.65em;
+  color: var(--fg-2);
+  margin-top: 8px;
+  letter-spacing: 0.04em;
+}
+.chap h3 {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+  margin: 36px 0 4px;
+  color: var(--fg);
+}
+.chap h3 .zh {
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+  font-size: 16px;
+  color: var(--fg-2);
+  margin-left: 12px;
+  font-weight: 400;
+}
+
+/* Bilingual paragraph block — side-by-side always */
+.bi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin: 22px 0;
+  position: relative;
+}
+.bi::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+.bi .en, .bi .zh {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--fg-2);
+}
+.bi .en {
+  font-family: 'Source Serif 4', serif;
+  padding-right: 12px;
+}
+.bi .zh {
+  font-family: 'Noto Serif SC', 'Source Serif 4', serif;
+  padding-left: 12px;
+}
+.bi .en strong, .bi .zh strong { color: var(--fg); font-weight: 600; }
+.bi .en em, .bi .zh em { color: var(--fg); font-style: italic; }
+.bi .en .gloss-mark, .bi .zh .gloss-mark { color: var(--gold); font-weight: 600; }
+
+@media (max-width: 720px) {
+  .bi { grid-template-columns: 1fr; gap: 12px; }
+  .bi::before { display: none; }
+  .bi .en { padding-right: 0; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .bi .zh { padding-left: 0; }
+}
+
+/* Pull quote — bilingual stacked */
+.pull {
+  margin: 48px 0;
+  padding: 32px 0;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  text-align: center;
+}
+.pull .pq-en, .pull .pq-zh {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.4;
+  color: var(--fg);
+  max-width: 32ch;
+  margin: 0 auto;
+}
+.pull .pq-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+  font-size: clamp(16px, 2vw, 22px);
+  color: var(--fg-2);
+  margin-top: 12px;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 26px;
+  border-top: 3px solid var(--gold);
+  transition: all .25s;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--line-2); }
+.card.violet { border-top-color: var(--violet); }
+.card.violet .lab { color: var(--violet); }
+.card.emerald { border-top-color: var(--emerald); }
+.card.emerald .lab { color: var(--emerald); }
+.card.rose { border-top-color: var(--rose); }
+.card.rose .lab { color: var(--rose); }
+.card .lab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.card .nm-en {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--fg);
+  line-height: 1.1;
+}
+.card .nm-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: var(--fg-2);
+  margin-bottom: 14px;
+  margin-top: 4px;
+}
+.card .desc-en {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+.card .desc-zh {
+  font-family: 'Noto Serif SC', 'Source Serif 4', serif;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+
+/* Profile cards (historical seekers) */
+.profiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 32px 0;
+}
+.profile {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 30px;
+}
+.profile .head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 720px) { .profile .head { grid-template-columns: 1fr; gap: 8px; } }
+.profile .yrs {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.profile .nm-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-style: italic;
+  color: var(--fg);
+  line-height: 1.0;
+}
+.profile .role-en {
+  font-family: 'Source Serif 4', serif;
+  font-size: 14px;
+  color: var(--fg-3);
+  font-style: italic;
+  margin-top: 6px;
+}
+.profile .nm-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  color: var(--fg);
+  line-height: 1.0;
+}
+.profile .role-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: var(--fg-3);
+  margin-top: 6px;
+}
+
+/* Journey loop diagram */
+.loop {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 32px 24px;
+  margin: 32px 0;
+  overflow-x: auto;
+}
+.loop pre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  white-space: pre;
+  text-align: center;
+}
+.loop pre .step { color: var(--gold); font-weight: 600; }
+.loop pre .arr { color: var(--violet); }
+.loop pre .zh { color: var(--fg-3); }
+
+/* Comparison table */
+.cmp-wrap { overflow-x: auto; margin: 32px 0; }
+table.cmp {
+  width: 100%; border-collapse: collapse;
+}
+table.cmp th, table.cmp td {
+  text-align: left;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.55;
+  font-family: 'Source Serif 4', 'Noto Serif SC', serif;
+  font-size: 14px;
+}
+table.cmp th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--gold);
+  background: var(--bg-2);
+  white-space: nowrap;
+}
+table.cmp td:first-child {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-style: italic;
+  color: var(--fg);
+  font-size: 16px;
+}
+table.cmp .both { color: var(--fg-2); }
+table.cmp .both .zh-row { display: block; color: var(--fg-3); margin-top: 4px; font-family: 'Noto Serif SC', serif; }
+
+/* Curiosity prompt */
+.prompt-box {
+  background: var(--bg-2);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 36px 32px;
+  margin: 32px 0;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(245,158,11,.07);
+}
+.prompt-box .pq {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.4vw, 28px);
+  color: var(--fg);
+  line-height: 1.4;
+  margin-bottom: 8px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prompt-box .pq-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--fg-2);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prompt-btn {
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  border-radius: 100px;
+  padding: 14px 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .15s;
+}
+.prompt-btn:hover {
+  background: transparent;
+  color: var(--gold);
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+.prompt-btn::before { content: '↻ '; margin-right: 4px; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 60px 0 100px;
+  margin-top: 80px;
+  position: relative;
+  z-index: 1;
+}
+.foot-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+@media (max-width: 720px) { .foot-pair { grid-template-columns: 1fr; gap: 16px; } }
+.foot-pair p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--fg-2);
+  line-height: 1.6;
+  max-width: 38ch;
+}
+.foot-pair p.zh {
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+}
+.foot-bottom {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--fg-3);
+  font-family: 'JetBrains Mono', monospace;
+}
+.foot-bottom a { color: var(--gold); text-decoration: none; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav .links { display: none; }
+  .hero { min-height: 70vh; padding: 90px 0 50px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="ambient"></canvas>
+
+<nav>
+  <a class="logo" href="#"><span class="glyph"></span> THE SEEKER · 探索者</a>
+  <div class="links">
+    <a href="#who">01</a>
+    <a href="#mind">02</a>
+    <a href="#types">03</a>
+    <a href="#journey">04</a>
+    <a href="#tools">05</a>
+    <a href="#obstacles">06</a>
+    <a href="#historical">07</a>
+    <a href="#modern">08</a>
+    <a href="#future">09</a>
+    <a href="#become">⚘</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tag"><span class="dot"></span> A FIELD STUDY OF CURIOSITY · 好奇心的现场研究</div>
+    <h1>
+      <span class="en">The Seeker.</span>
+      <span class="zh">探 · 索 · 者</span>
+    </h1>
+    <div class="lede-pair">
+      <div class="l-en">Across history, in every domain, certain individuals refuse to take the world as given. They probe, they doubt, they cross fields. They are not always the most credentialed; they are almost always the most patient with their own confusion. This page is a field study — bilingual, side by side, written for them.</div>
+      <div class="l-zh">在历史长河中，在每一个领域内，总有某些人拒绝把世界视为既定。他们追问，怀疑，跨越学科。他们未必是资历最显赫的；他们几乎总是对自身困惑最有耐心的人。这是一份现场研究——双语并置，为他们而写。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 WHO -->
+<section class="chap reveal" id="who">
+  <div class="container">
+    <div class="chap-num">01 · DEFINITION</div>
+    <h2>Who is the Seeker? <span class="zh">谁是探索者？</span></h2>
+    <div class="bi">
+      <div class="en">A Seeker is the kind of person whose <strong>orientation toward the world is question-shaped</strong> rather than answer-shaped. Where most minds reach for a conclusion, the Seeker reaches for the next layer underneath. The defining feature is not intelligence — it is the willingness to remain uncertain longer than is comfortable.</div>
+      <div class="zh">探索者是这样一类人——其对世界的<strong>朝向是「问题状」而非「答案状」</strong>。当多数心智伸向结论时，探索者伸向其下的下一层。决定性特征不是聪明——而是愿意比舒适所允许的时间更长地停留于不确定之中。</div>
+    </div>
+    <div class="bi">
+      <div class="en">Curiosity has psychological roots: dopamine surges when a knowledge gap closes, but also when a gap is <em>sensed but not yet closed</em>. The Seeker has unusual capacity for the second sensation — finding the gap itself rewarding, before any answer arrives.</div>
+      <div class="zh">好奇心有其心理学根源：当知识空缺被填补时多巴胺释放，但当一个空缺<em>被感知到却尚未被填补</em>时同样如此。探索者对第二种感觉具有异常容量——在任何答案到来之前，便从空缺本身获得回报。</div>
+    </div>
+
+    <div class="pull">
+      <div class="pq-en">"The most beautiful experience we can have is the mysterious."</div>
+      <div class="pq-zh">「我们所能体验到的最美之事，是神秘。」</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-3);margin-top:14px;letter-spacing:0.08em;">— EINSTEIN, 1931</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 MIND -->
+<section class="chap reveal" id="mind">
+  <div class="container">
+    <div class="chap-num">02 · COGNITION</div>
+    <h2>The Mind of the Seeker <span class="zh">探索者的心智</span></h2>
+
+    <h3>Questioning assumptions <span class="zh">质疑前提</span></h3>
+    <div class="bi">
+      <div class="en">Most thinking happens inside an unexamined frame. The Seeker's first instinct is to ask: <em>what is this frame, and is it the right one?</em> Without this move, even brilliant reasoning produces brilliant defenses of received error.</div>
+      <div class="zh">多数思考发生在未被审视的框架之内。探索者的首个本能是追问：<em>这是什么框架？是否正确？</em>没有这一动作，即便天才的推理也只会成为天才地为既有错误辩护。</div>
+    </div>
+
+    <h3>Embracing uncertainty <span class="zh">拥抱不确定</span></h3>
+    <div class="bi">
+      <div class="en">Premature certainty is the brain's most addictive drug. Every culture, every educational system, every workplace incentive nudges minds toward closing the loop fast. The Seeker has learned — usually painfully — that the most valuable territory is the one the mind keeps reflexively trying to leave.</div>
+      <div class="zh">过早的确定性是大脑最上瘾的药。每一种文化、每一套教育体系、每一份职场激励都在催促心智迅速合上回路。探索者——通常以痛苦为代价——学会了一件事：最有价值的领地，恰是心智反复反射性想要离开的那一处。</div>
+    </div>
+
+    <h3>Pattern recognition + abstraction <span class="zh">模式识别与抽象</span></h3>
+    <div class="bi">
+      <div class="en">Insight rarely arrives as a new fact. It usually arrives as a new <em>shape</em> — a structural pattern recognized across previously unconnected domains. The Seeker collects raw material from many fields specifically because cross-domain patterns are where insight lives.</div>
+      <div class="zh">洞见鲜有以「新事实」之形抵达。它通常以「新<em>形状</em>」抵达——一种在此前互不相干的领域间被识出的结构性模式。探索者从多个领域采集原材料，恰因为跨领域的模式正是洞见所栖之地。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 TYPES -->
+<section class="chap reveal" id="types">
+  <div class="container">
+    <div class="chap-num">03 · TYPOLOGY</div>
+    <h2>Four Types of Seeker <span class="zh">探索者的四种类型</span></h2>
+    <div class="bi">
+      <div class="en">The territory the Seeker explores varies — but the disposition is recognizably the same. Below: four orientations, four worlds. Most Seekers belong primarily to one but borrow from at least two.</div>
+      <div class="zh">探索者所探索的领地各异——但其性情可被辨识为同一者。下方：四种取向、四个世界。多数探索者主要属于其中之一，并从至少两个借力。</div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="lab">01 · Scientific</div>
+        <div class="nm-en"><em>Scientific Seeker</em></div>
+        <div class="nm-zh">科学探索者</div>
+        <div class="desc-en">Tests reality against measurement. Comfortable with experiments that fail; uncomfortable with claims that cannot be checked. Lineage: Galileo, Curie, Darwin, Feynman.</div>
+        <div class="desc-zh">以测量验证实在。对失败的实验泰然处之；对无法核验的主张感到不适。源流：伽利略、居里、达尔文、费曼。</div>
+      </div>
+      <div class="card violet">
+        <div class="lab">02 · Philosophical</div>
+        <div class="nm-en"><em>Philosophical Seeker</em></div>
+        <div class="nm-zh">哲学探索者</div>
+        <div class="desc-en">Probes the categories themselves — what counts as knowledge, as good, as real. Operates upstream of any specific subject. Lineage: Socrates, Laozi, Wittgenstein, Simone Weil.</div>
+        <div class="desc-zh">追问范畴本身——何为知识、何为善、何为实。其工作位于任何具体学科的上游。源流：苏格拉底、老子、维特根斯坦、薇依。</div>
+      </div>
+      <div class="card emerald">
+        <div class="lab">03 · Technological</div>
+        <div class="nm-en"><em>Technological Seeker</em></div>
+        <div class="nm-zh">技术探索者</div>
+        <div class="desc-en">Asks "what could we build that doesn't exist yet?" Treats engineering as an act of inquiry. The made object is the answer to a previously unanswered question. Lineage: Da Vinci, Tesla, Hopper, Carmack.</div>
+        <div class="desc-zh">追问「我们能建造出什么尚不存在之物？」将工程视为一种探究行为。所造之物，即对此前未答之问的答案。源流：达芬奇、特斯拉、霍普、卡马克。</div>
+      </div>
+      <div class="card rose">
+        <div class="lab">04 · Inner</div>
+        <div class="nm-en"><em>Inner Seeker</em></div>
+        <div class="nm-zh">内在探索者</div>
+        <div class="desc-en">The territory is consciousness itself. Asks: what is this experiencing thing? Lineage: contemplatives across every tradition — Buddhist meditators, Sufi mystics, Stoic diarists, modern phenomenologists.</div>
+        <div class="desc-zh">所探之地即意识本身。追问：这正在经验之物，究竟是什么？源流：跨越各传统的沉思者——佛教禅修者、苏菲神秘主义者、斯多葛日记作者、现代现象学家。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 JOURNEY -->
+<section class="chap reveal" id="journey">
+  <div class="container">
+    <div class="chap-num">04 · THE LOOP</div>
+    <h2>Journey of Exploration <span class="zh">探索的旅程</span></h2>
+    <div class="bi">
+      <div class="en">Textbooks present discovery as a clean linear sequence. In practice it is a <em>loop</em> — and the loop is rarely tight. Most exploration time is spent neither at the start (curiosity) nor the end (insight), but in the long, ambiguous middle.</div>
+      <div class="zh">教科书把发现呈现为干净的线性序列。实际上它是一个<em>回路</em>——而这回路鲜有紧凑者。大部分探索时间既不在起点（好奇）也不在终点（洞见），而是在那漫长、模糊的中段。</div>
+    </div>
+
+    <div class="loop">
+<pre>             <span class="step">CURIOSITY</span>  <span class="zh">·  好奇</span>
+                  │
+                  <span class="arr">▼</span>
+              <span class="step">QUESTION</span>  <span class="zh">·  提问</span>
+                  │
+                  <span class="arr">▼</span>
+            <span class="step">HYPOTHESIS</span>  <span class="zh">·  假设</span>
+                  │
+                  <span class="arr">▼</span>
+            <span class="step">EXPERIMENT</span>  <span class="zh">·  实验</span>
+                  │
+                  <span class="arr">▼</span>
+              <span class="step">INSIGHT</span>   <span class="zh">·  洞见</span>
+                  │
+                  <span class="arr">↺</span>     <span class="zh">回到 / cycles back to</span>  <span class="step">CURIOSITY</span>
+                          <span class="arr">↑___________________________│</span>
+
+            <span class="zh">每一次「洞见」都是下一次「好奇」的开端。</span>
+       Every insight is the seed of the next curiosity.</pre>
+    </div>
+
+    <div class="bi">
+      <div class="en">Real exploration is non-linear. Hypotheses get re-formulated mid-experiment. Half-finished insights re-direct curiosity into new questions. The Seeker doesn't try to flatten the loop — they learn to navigate inside it without losing their place.</div>
+      <div class="zh">真正的探索是非线性的。假设在实验中途被重新构造。半成形的洞见把好奇导向新的问题。探索者不试图把回路拉直——而是学会在回路之内航行，不至于失迷其位。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 TOOLS -->
+<section class="chap reveal" id="tools">
+  <div class="container">
+    <div class="chap-num">05 · TOOLS</div>
+    <h2>Tools of the Seeker <span class="zh">探索者的工具</span></h2>
+    <div class="bi">
+      <div class="en">Tools shape what is seekable. Five have been with the Seeker since antiquity; each is renewed in every era. None are technological — all are cognitive. Technology only changes their reach.</div>
+      <div class="zh">工具塑造可被探索之物。五样工具自古便伴随探索者；每个时代都将其更新。它们均非技术性的——皆为认知性的。技术只改变它们的触及范围。</div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="lab">01</div><div class="nm-en"><em>Observation</em></div><div class="nm-zh">观察</div><div class="desc-en">Looking longer, looking again, looking with renewed innocence at what others have stopped looking at.</div><div class="desc-zh">看得更久，重新再看，以恢复的天真注视他人已不再看之物。</div></div>
+      <div class="card violet"><div class="lab">02</div><div class="nm-en"><em>Experimentation</em></div><div class="nm-zh">实验</div><div class="desc-en">The deliberate act of putting reality in a position where it must answer. The cost of an experiment determines what can be sought.</div><div class="desc-zh">主动地把实在置于「不得不回答」的位置。实验的成本决定了什么可被探索。</div></div>
+      <div class="card emerald"><div class="lab">03</div><div class="nm-en"><em>Logic + reasoning</em></div><div class="nm-zh">逻辑与推理</div><div class="desc-en">The framework that catches contradictions before reality has to. Slow but cheap. The Seeker's interior laboratory.</div><div class="desc-zh">在实在不得不出手之前，先行捕获矛盾的框架。慢但便宜。探索者的内在实验室。</div></div>
+      <div class="card rose"><div class="lab">04</div><div class="nm-en"><em>Data interpretation</em></div><div class="nm-zh">数据解读</div><div class="desc-en">Numbers don't speak — interpreters do. Knowing the difference between signal and noise is itself a discipline, distinct from collecting data.</div><div class="desc-zh">数字不会自己说话——解读者会。分辨信号与噪声本身即一门学问，与「收集数据」不同。</div></div>
+      <div class="card"><div class="lab">05</div><div class="nm-en"><em>Systems thinking</em></div><div class="nm-zh">系统思维</div><div class="desc-en">Behavior emerges from structure. The Seeker draws the loop before reaching for the lever — and discovers that most "obvious" levers move the system the wrong way.</div><div class="desc-zh">行为由结构涌现。探索者在伸手按下杠杆之前先画出回路——并发现多数「显而易见」的杠杆会把系统推向错误方向。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 OBSTACLES -->
+<section class="chap reveal" id="obstacles">
+  <div class="container">
+    <div class="chap-num">06 · OBSTACLES</div>
+    <h2>What gets in the way <span class="zh">什么会成为阻碍</span></h2>
+    <div class="cards">
+      <div class="card rose">
+        <div class="lab">01 · Cognitive Bias</div>
+        <div class="nm-en"><em>Biases</em></div>
+        <div class="nm-zh">认知偏误</div>
+        <div class="desc-en">Confirmation bias, anchoring, availability — the brain's defaults are designed for fast survival decisions, not long inquiry. The Seeker's first job is to know their own most-frequent biases by name.</div>
+        <div class="desc-zh">确认偏误、锚定效应、易得性——大脑的默认设置是为快速生存决策而设，不是为漫长探究。探索者的首要工作，是叫得出自己最常出现的偏误之名。</div>
+      </div>
+      <div class="card rose">
+        <div class="lab">02 · Conformity</div>
+        <div class="nm-en"><em>Social pressure</em></div>
+        <div class="nm-zh">从众压力</div>
+        <div class="desc-en">Original questions are socially expensive. Asking what nobody is asking marks you. The Seeker either learns to bear the cost, or finds a small protected community where the cost is lower.</div>
+        <div class="desc-zh">原创性问题在社会层面代价高昂。提出无人在问的问题会令你被标记。探索者要么学会承受代价，要么找到一个小型的、受保护的群体——在其中代价更低。</div>
+      </div>
+      <div class="card rose">
+        <div class="lab">03 · Information Overload</div>
+        <div class="nm-en"><em>Noise</em></div>
+        <div class="nm-zh">信息过载</div>
+        <div class="desc-en">Modernity floods the seeker with low-signal input. The skill that matters most is no longer "finding information" but "deciding what to ignore." Curation is the new literacy.</div>
+        <div class="desc-zh">现代性向探索者倾注低信号输入。如今最关键的技能不再是「找到信息」，而是「决定忽略什么」。策展是新的识字能力。</div>
+      </div>
+      <div class="card rose">
+        <div class="lab">04 · Fear</div>
+        <div class="nm-en"><em>Fear of not knowing</em></div>
+        <div class="nm-zh">不知之恐惧</div>
+        <div class="desc-en">Most knowledge-seeking that <em>looks</em> brave is actually anxiety-management — collecting facts to feel less uncertain. The Seeker's hardest discipline is admitting "I don't know" without rushing to fix it.</div>
+        <div class="desc-zh">许多<em>看似</em>勇敢的求知行为，实为焦虑管理——以收集事实换取「少些不确定」的感觉。探索者最难的修炼，是承认「我不知道」而不急于修补。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 HISTORICAL SEEKERS -->
+<section class="chap reveal" id="historical">
+  <div class="container">
+    <div class="chap-num">07 · HISTORICAL SEEKERS</div>
+    <h2>Four lives, four ways of seeking <span class="zh">四种人生，四种探索之道</span></h2>
+
+    <div class="profiles">
+
+      <div class="profile">
+        <div class="head">
+          <div>
+            <div class="yrs">1564 – 1642 · Italy</div>
+            <div class="nm-en"><em>Galileo Galilei</em></div>
+            <div class="role-en">Scientific Seeker · The patient instrument-maker</div>
+          </div>
+          <div>
+            <div class="yrs">伽利略 · 意大利</div>
+            <div class="nm-zh">伽利略·伽利雷</div>
+            <div class="role-zh">科学探索者 · 耐心的器械制作者</div>
+          </div>
+        </div>
+        <div class="bi">
+          <div class="en">Built his own telescopes — better than anyone else's — to see what nobody had seen. Discovered Jupiter's moons, lunar mountains, sunspots. Faced the Inquisition for refusing to call observation a heresy. Spent his last years under house arrest, still writing physics. <strong>Mindset: see for yourself, even when seeing is forbidden.</strong></div>
+          <div class="zh">亲手打造望远镜——比任何人都好——以观看无人看过之物。发现木星卫星、月球山脉、太阳黑子。因拒绝把观察称为异端而面对宗教裁判所。最后岁月在软禁中度过，仍在书写物理。<strong>心态：亲自观看，即便观看本身被禁止。</strong></div>
+        </div>
+      </div>
+
+      <div class="profile">
+        <div class="head">
+          <div>
+            <div class="yrs">1867 – 1934 · Poland / France</div>
+            <div class="nm-en"><em>Marie Curie</em></div>
+            <div class="role-en">Scientific Seeker · The unyielding processor</div>
+          </div>
+          <div>
+            <div class="yrs">居里夫人 · 波兰/法国</div>
+            <div class="nm-zh">玛丽·居里</div>
+            <div class="role-zh">科学探索者 · 不屈的提炼者</div>
+          </div>
+        </div>
+        <div class="bi">
+          <div class="en">Forbidden as a woman to attend Polish universities. Studied secretly. Processed tons of pitchblende by hand to isolate one tenth of a gram of radium. Won Nobel Prizes in two different sciences. Died of radiation exposure from her own discovery. <strong>Mindset: patience as method. The discovery is downstream of refusing to be defeated by tedium.</strong></div>
+          <div class="zh">作为女性被禁止入读波兰大学。秘密求学。手工处理数吨沥青铀矿，仅为分离十分之一克镭。在两个不同科学领域获诺贝尔奖。死于自身发现物的辐射。<strong>心态：以耐心为方法。发现来自「拒绝被乏味击败」的下游。</strong></div>
+        </div>
+      </div>
+
+      <div class="profile">
+        <div class="head">
+          <div>
+            <div class="yrs">1912 – 1954 · England</div>
+            <div class="nm-en"><em>Alan Turing</em></div>
+            <div class="role-en">Technological Seeker · The reframer of computation</div>
+          </div>
+          <div>
+            <div class="yrs">图灵 · 英国</div>
+            <div class="nm-zh">艾伦·图灵</div>
+            <div class="role-zh">技术探索者 · 计算的重构者</div>
+          </div>
+        </div>
+        <div class="bi">
+          <div class="en">Asked the right question — "what is computation?" — at a moment when nobody was asking it. Defined the universal computing machine in 1936; broke Enigma at Bletchley Park; founded the field of artificial intelligence. Persecuted for his sexuality, dead at 41. <strong>Mindset: when no one has named the problem, name it precisely.</strong></div>
+          <div class="zh">在无人提问之时，提出了正确的问题：「计算是什么？」1936 年定义了通用计算机；在布莱奇利园破解恩尼格玛密码；开创人工智能领域。因其性取向遭迫害，41 岁离世。<strong>心态：当无人命名问题时，精确地命名它。</strong></div>
+        </div>
+      </div>
+
+      <div class="profile">
+        <div class="head">
+          <div>
+            <div class="yrs">980 – 1037 · Persia</div>
+            <div class="nm-en"><em>Ibn Sina (Avicenna)</em></div>
+            <div class="role-en">Philosophical + Inner Seeker · The polymath of integration</div>
+          </div>
+          <div>
+            <div class="yrs">伊本·西那 · 波斯</div>
+            <div class="nm-zh">伊本·西那（阿维森纳）</div>
+            <div class="role-zh">哲学与内在探索者 · 整合型博学者</div>
+          </div>
+        </div>
+        <div class="bi">
+          <div class="en">A self-taught child prodigy who memorized the Quran by ten and Aristotle by sixteen. Wrote the <em>Canon of Medicine</em>, used in European medical schools for 600 years. Synthesized Greek philosophy, Islamic theology, and clinical observation into one framework. Argued that the soul knows itself directly — the "Floating Man" thought experiment, ~600 years before Descartes' cogito. <strong>Mindset: integrate fields others keep separate.</strong></div>
+          <div class="zh">自学成才的神童，10 岁背诵古兰经，16 岁通读亚里士多德。撰写《医典》，被欧洲医学院使用 600 年。将希腊哲学、伊斯兰神学与临床观察综合为一个框架。其「悬浮人」思想实验主张「灵魂直接知晓自身」——比笛卡尔的「我思」早约 600 年。<strong>心态：整合他人维持分离的领域。</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 MODERN SEEKERS -->
+<section class="chap reveal" id="modern">
+  <div class="container">
+    <div class="chap-num">08 · MODERN SEEKERS</div>
+    <h2>The Seeker, today <span class="zh">今日的探索者</span></h2>
+    <div class="bi">
+      <div class="en">Modern seekers occupy the same archetype, scattered across new institutions. The discipline endures; only the territory changes. Where Galileo built telescopes, today's seeker builds language models. Where Curie processed pitchblende, today's seeker processes terabytes of crystallography data.</div>
+      <div class="zh">现代探索者占据同一原型，散布于新的机构之中。修行如旧；只是疆域改变。伽利略造望远镜之处，今日探索者造语言模型。居里处理沥青铀矿之处，今日探索者处理 TB 级晶体学数据。</div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="lab">Domain</div><div class="nm-en"><em>AI Researchers</em></div><div class="nm-zh">AI 研究者</div><div class="desc-en">Demis Hassabis, Yoshua Bengio, Ilya Sutskever, Andrej Karpathy. Asking what intelligence even is — by trying to build it.</div><div class="desc-zh">哈萨比斯、本吉奥、苏茨克韦尔、卡尔帕西。通过尝试制造智能本身——以追问「智能究竟是什么」。</div></div>
+      <div class="card violet"><div class="lab">Domain</div><div class="nm-en"><em>Founders</em></div><div class="nm-zh">创业者</div><div class="desc-en">Whose hypothesis is "people would use this if it existed" and whose experiment is the company itself. Failure rate ~90%; the survivors reshape the world.</div><div class="desc-zh">他们的假设是「若此物存在，人们会用」；他们的实验，就是公司本身。失败率约 90%；幸存者重塑世界。</div></div>
+      <div class="card emerald"><div class="lab">Domain</div><div class="nm-en"><em>Cognitive Scientists</em></div><div class="nm-zh">认知科学家</div><div class="desc-en">From Hofstadter to Christof Koch to Anil Seth — asking what consciousness is, where memory lives, why the brain hallucinates a stable world from changing inputs.</div><div class="desc-zh">从侯世达到克里斯托夫·科赫到阿尼尔·赛斯——追问意识是什么、记忆居于何处、大脑为何能从变化输入中幻觉出一个稳定世界。</div></div>
+      <div class="card rose"><div class="lab">Domain</div><div class="nm-en"><em>Frontier Explorers</em></div><div class="nm-zh">前沿探索者</div><div class="desc-en">Crews of Crew Dragon, the Webb telescope team, deep-sea biologists at Mariana, Antarctic glaciologists. The territory is literal — and the budget for the question is measured in lifetimes.</div><div class="desc-zh">Crew Dragon 机组、韦伯望远镜团队、马里亚纳深海生物学家、南极冰川学家。领地是字面意义上的——而提问的预算以「人生」计量。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 FUTURE -->
+<section class="chap reveal" id="future">
+  <div class="container">
+    <div class="chap-num">09 · THE FUTURE OF SEEKING</div>
+    <h2>What changes when AI joins the search <span class="zh">当 AI 加入探索时，什么改变</span></h2>
+    <div class="bi">
+      <div class="en">For 6 million years, only one species sought. For the next century, two will. Frontier AI systems can read all of human science in a week, propose hypotheses overnight, and run a million simulated experiments before breakfast. They cannot — yet — choose what is worth seeking. That choice is still ours.</div>
+      <div class="zh">六百万年来，只有一个物种在探索。在接下来的世纪，将有两个。前沿 AI 系统可以一周内读完人类全部科学，一夜之间提出假设，早餐前完成百万次模拟实验。但它们尚不能选择「什么值得探索」。那个选择，仍是我们的。</div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="lab">Path 01</div><div class="nm-en"><em>AI as amplifier</em></div><div class="nm-zh">AI 作为放大器</div><div class="desc-en">A single human seeker's curiosity, enacted at the throughput of an AI agent fleet. AlphaFold, AlphaProof, the next ten of these. The unit of inquiry shrinks from a lab to a laptop.</div><div class="desc-zh">一位人类探索者的好奇心，以 AI 智能体集群的通量执行。AlphaFold、AlphaProof，及随后的十个此类。探究的基本单位从实验室缩至笔记本。</div></div>
+      <div class="card violet"><div class="lab">Path 02</div><div class="nm-en"><em>Co-discovery</em></div><div class="nm-zh">共同发现</div><div class="desc-en">Human chooses the question. AI explores the space. Human ratifies the answer. The most likely near-term shape of frontier science. Slower than autonomous AI; far better calibrated to what matters.</div><div class="desc-zh">人类选择问题。AI 探索空间。人类确认答案。前沿科学最可能的近期形态。比自主 AI 慢；但与「真正重要之物」校准得远更准确。</div></div>
+      <div class="card emerald"><div class="lab">Path 03</div><div class="nm-en"><em>Beyond Earth</em></div><div class="nm-zh">超越地球</div><div class="desc-en">Whatever exploration is, it is no longer constrained to the surface of one planet. Self-replicating probes, ZK-verified observations across a solar system, observatories built by AI on the lunar far side. The Seeker's territory expands to the cosmos.</div><div class="desc-zh">无论「探索」是何物，它已不再局限于一颗行星的表面。自复制探测器、跨太阳系的 ZK 验证观测、由 AI 在月球背面建造的天文台。探索者的疆域扩展至宇宙。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="chap reveal" id="comparison">
+  <div class="container">
+    <div class="chap-num">10 · CONTRAST</div>
+    <h2>Seeker vs Passive Consumer <span class="zh">探索者 vs 被动消费者</span></h2>
+    <div class="bi">
+      <div class="en">The information economy of the 2020s makes both modes available to everyone. Most defaults push toward the second. The Seeker has to actively build the conditions for the first.</div>
+      <div class="zh">2020 年代的信息经济让两种模式都向所有人开放。多数默认设置将人推向后者。探索者必须主动构建前者所需的条件。</div>
+    </div>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Dimension · 维度</th>
+            <th>The Seeker · 探索者</th>
+            <th>The Passive Consumer · 被动消费者</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><em>Default response<br>默认反应</em></td>
+            <td class="both">Asks "why?" before reaching for an answer.<span class="zh-row">先问「为什么？」再去寻找答案。</span></td>
+            <td class="both">Reaches for an answer that confirms what is already believed.<span class="zh-row">伸手攫取那个能印证已有信念的答案。</span></td></tr>
+          <tr><td><em>Tolerance for not knowing<br>对「不知」的容忍</em></td>
+            <td class="both">High. Sustains inquiry for months or years.<span class="zh-row">高。能维持探究数月或数年。</span></td>
+            <td class="both">Low. Closes loops with whatever is at hand.<span class="zh-row">低。以手边任何材料关闭回路。</span></td></tr>
+          <tr><td><em>Treatment of contradiction<br>对矛盾的处理</em></td>
+            <td class="both">An invitation. Where the model breaks is where insight lives.<span class="zh-row">一个邀请。模型崩裂之处，正是洞见所栖之地。</span></td>
+            <td class="both">A threat. Suppresses, dismisses, or rationalizes away.<span class="zh-row">一种威胁。压制、回避或合理化。</span></td></tr>
+          <tr><td><em>Information posture<br>面对信息的姿态</em></td>
+            <td class="both">Curates aggressively; ignores most.<span class="zh-row">主动策展；忽略大部分。</span></td>
+            <td class="both">Accepts the algorithm's recommendations as the world.<span class="zh-row">把算法推荐视作世界本身。</span></td></tr>
+          <tr><td><em>Time horizon<br>时间视野</em></td>
+            <td class="both">Decades. The current question may not be answered this lifetime.<span class="zh-row">数十年。当下的问题或许此生未必得解。</span></td>
+            <td class="both">Hours. The point is to move on to the next stimulus.<span class="zh-row">数小时。要点是继续到下一个刺激。</span></td></tr>
+          <tr><td><em>Source of meaning<br>意义的来源</em></td>
+            <td class="both">The act of inquiry itself, prior to any conclusion.<span class="zh-row">探究行为本身，先于任何结论。</span></td>
+            <td class="both">The conclusion — preferably one that resembles other people's.<span class="zh-row">结论本身——最好是与他人相似的那种。</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BECOME THE SEEKER -->
+<section class="chap reveal" id="become">
+  <div class="container">
+    <div class="chap-num">⚘ · BECOME THE SEEKER</div>
+    <h2>A prompt to take with you <span class="zh">一句你可带走的提问</span></h2>
+    <div class="bi">
+      <div class="en">The Seeker is built one question at a time. Below: a generator of curiosity prompts — designed to dislodge the comfortable frame. Click the button. Sit with what comes up. Then click again.</div>
+      <div class="zh">探索者是以一次次的提问构建的。下方是一个好奇心提示生成器——设计目的是松动那套舒适的框架。按下按钮。与浮现之物共处。然后再按一次。</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="pq" id="pq-en">What did you stop wondering about — and when?</div>
+      <div class="pq-zh" id="pq-zh">你曾经对什么停止了好奇——又是何时停下的？</div>
+      <button class="prompt-btn" onclick="nextPrompt()">Generate · 生成</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-pair">
+      <p>An independent, bilingual field study of curiosity and the people who carry it. The Seeker is not a credential. It is a posture — one that anyone can take, and that civilization, every century, depends on someone taking.</p>
+      <p class="zh">关于好奇心与承载好奇心之人的独立双语现场研究。探索者不是头衔。是一种姿态——任何人都可采取的姿态——文明的每一个世纪，皆有赖于某人采取它。</p>
+    </div>
+    <div class="foot-bottom">
+      <span>Part of the <a href="https://psyverse.fun">Psyverse</a> portfolio · 收录于 Psyverse 作品集</span>
+      <span>Compiled April 2026 · 编纂于 2026 年 4 月</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+<script>
+// Ambient starfield
+(function () {
+  const c = document.getElementById('ambient');
+  const ctx = c.getContext('2d');
+  let stars = [];
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    stars = Array.from({length: 100}, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      r: Math.random() * 1.0 + 0.2, tw: Math.random() * Math.PI * 2,
+      ts: 0.005 + Math.random() * 0.015
+    }));
+  }
+  resize(); window.addEventListener('resize', resize);
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const s of stars) {
+      s.tw += s.ts;
+      const a = 0.25 + 0.55 * (Math.sin(s.tw) * 0.5 + 0.5);
+      ctx.fillStyle = `rgba(232, 227, 213, ${a * 0.6})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Reveal sections on scroll
+(function () {
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.06 });
+  els.forEach((el) => io.observe(el));
+})();
+
+// Curiosity prompt generator
+const PROMPTS = [
+  { en: "What did you stop wondering about — and when?", zh: "你曾经对什么停止了好奇——又是何时停下的？" },
+  { en: "What belief of yours has the least evidence behind it?", zh: "你抱持的信念中，证据最少的那个是什么？" },
+  { en: "What would you investigate if no one would ever read your conclusions?", zh: "若无人会读到你的结论，你会去探究什么？" },
+  { en: "Where do you mistake fluency for understanding?", zh: "你在哪里把「流利」误认为「理解」？" },
+  { en: "What field has rules that make no sense to outsiders — and might make no sense to insiders either?", zh: "哪一个领域的规则在外人看来毫无道理——而对内行人或许同样毫无道理？" },
+  { en: "What question, if answered honestly, would change how you live next week?", zh: "若以诚实方式回答，哪个问题会改变你下周的生活？" },
+  { en: "What do you understand intuitively but cannot yet explain?", zh: "你直觉懂得但尚无法解释的，是什么？" },
+  { en: "Whose model of the world have you adopted without examination?", zh: "你未经审视便采纳了谁对世界的模型？" },
+  { en: "What is the most respectable form of nonsense in your field?", zh: "在你的领域中，最受尊重的胡说八道是什么？" },
+  { en: "What would change if your most successful peer turned out to be wrong?", zh: "若你最成功的同侪结果是错的，什么会改变？" },
+  { en: "What were you taught was settled that nobody actually checked?", zh: "你被教导说「已成定论」、却没人真正核验过的事，是什么？" },
+  { en: "If you had a year and no one would judge you, what would you study?", zh: "若有一年时间且无人评判，你会研究什么？" },
+  { en: "What do you avoid asking because you suspect the answer?", zh: "你回避追问的事，是因为你怀疑答案是什么？" },
+  { en: "Where is your intuition most likely to be wrong?", zh: "你的直觉最可能在哪里出错？" },
+  { en: "What two fields have never been combined that obviously should be?", zh: "哪两个显然应被结合、却从未被结合的领域？" },
+  { en: "What would Galileo see in your daily routine?", zh: "若伽利略观看你的日常，他会看到什么？" },
+  { en: "What did Curie know about patience that you don't?", zh: "居里夫人关于「耐心」所知，而你尚不知的，是什么？" },
+  { en: "What would Turing ask if he saw modern AI?", zh: "若图灵看到现代 AI，他会提出什么问题？" },
+  { en: "What experiment could you run in the next 24 hours?", zh: "你能在未来 24 小时内进行的实验是什么？" },
+  { en: "What about the present will look obviously absurd in 100 years?", zh: "当下的何事在 100 年后看来会显得明显荒谬？" },
+  { en: "What is the simplest question you've never asked aloud?", zh: "你从未出声问过的最简单的问题是什么？" },
+  { en: "What is your best evidence that consciousness is — or isn't — what it seems?", zh: "你认为意识「是」或「不是」其表象的最佳证据是什么？" },
+  { en: "What would you research if it could not be monetized?", zh: "若研究无法变现，你会研究什么？" },
+  { en: "What in your physical environment have you stopped noticing?", zh: "你周围环境中，你已停止注意的是什么？" }
+];
+
+let lastIdx = 0;
+function nextPrompt() {
+  let idx;
+  do { idx = Math.floor(Math.random() * PROMPTS.length); } while (idx === lastIdx && PROMPTS.length > 1);
+  lastIdx = idx;
+  const p = PROMPTS[idx];
+  const en = document.getElementById('pq-en');
+  const zh = document.getElementById('pq-zh');
+  en.style.opacity = '0'; zh.style.opacity = '0';
+  setTimeout(() => {
+    en.textContent = p.en; zh.textContent = p.zh;
+    en.style.transition = 'opacity .4s'; zh.style.transition = 'opacity .4s';
+    en.style.opacity = '1'; zh.style.opacity = '1';
+  }, 200);
+}
+</script>
+</body>
+</html>
